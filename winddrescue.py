@@ -22,6 +22,8 @@ import sys
 import time
 from typing import Iterable, List, Optional, Sequence, Tuple
 
+from winddrescue_metadata import APP_VERSION
+
 
 if os.name != "nt":
     raise SystemExit("winddrescue currently runs only on Windows.")
@@ -663,6 +665,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-trim", action="store_true", help="skip edge trimming of failed large blocks")
     parser.add_argument("--no-scrape", action="store_true", help="skip sector-by-sector scraping")
     parser.add_argument("--reopen-on-error", action="store_true", help="close and reopen source after each read error")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {APP_VERSION}")
     parser.add_argument(
         "--simulate-bad-ranges",
         type=parse_bad_ranges,

@@ -11,8 +11,6 @@ dist/
 _selftest_*
 release/*.exe
 release/*.zip
-release/*.sed
+release/~*
 release/portable/
-release/installer_payload/README.md
-release/installer_payload/winddrescue-ui.exe
-release/installer_payload/winddrescue.exe
+release/installer_payload/

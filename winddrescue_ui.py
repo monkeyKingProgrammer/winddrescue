@@ -22,6 +22,7 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Callable, Iterable, Optional, Tuple
 
 from winddrescue import RescueCopier, determine_source_size, human_size
+from winddrescue_metadata import APP_DISPLAY_NAME, APP_VERSION
 
 VENDOR_DIR = Path(__file__).resolve().parent / ".vendor"
 if VENDOR_DIR.exists():
@@ -419,7 +420,7 @@ BaseTk = TkinterDnD.Tk if TkinterDnD is not None else tk.Tk
 class RescueUi(BaseTk):
     def __init__(self) -> None:
         super().__init__()
-        self.title("winddrescue")
+        self.title(f"{APP_DISPLAY_NAME} {APP_VERSION}")
         self.geometry("900x620")
         self.minsize(760, 540)
 
@@ -427,7 +428,7 @@ class RescueUi(BaseTk):
         self.operation_var = tk.StringVar(value="copy")
         self.overwrite_var = tk.BooleanVar(value=True)
         self.retry_var = tk.IntVar(value=1)
-        self.status_var = tk.StringVar(value="Choose a source and destination.")
+        self.status_var = tk.StringVar(value=f"{APP_DISPLAY_NAME} {APP_VERSION}. Choose a source and destination.")
 
         self.messages: queue.Queue[Tuple[str, object]] = queue.Queue()
         self.worker: Optional[threading.Thread] = None

@@ -1,5 +1,7 @@
 # winddrescue
 
+![winddrescue banner](docs/assets/banner.png)
+
 `winddrescue` is a Windows command-line rescue copier for damaged files or
 devices. It is designed for cases where a normal copy stops on read errors, such
 as a video file stored across weak or bad sectors.
@@ -47,6 +49,16 @@ The current implementation uses Win32 `CreateFileW`, `ReadFile`, and
 - Verified move mode that deletes the source only after a clean copy
 - Portable `.exe` and installer builds for users without Python
 
+## Screenshots
+
+### Main UI
+
+![winddrescue main UI](docs/screenshots/main-ui.png)
+
+### Source Selection Area
+
+![winddrescue sources UI](docs/screenshots/sources-ui.png)
+
 ## Self-Test
 
 Run this from the project directory:
@@ -78,6 +90,8 @@ The installer installs to:
 ```
 
 It creates a Desktop shortcut named `winddrescue` and a Start Menu shortcut.
+It also writes an uninstall entry under Windows Apps & Features for the current
+user.
 
 To rebuild the release packages from source:
 
@@ -94,6 +108,39 @@ python -m PyInstaller --onefile --windowed --name winddrescue-ui .\winddrescue_u
 ```
 
 The executables will be written under `dist\`.
+
+## Release Build
+
+To regenerate branding assets, screenshots, portable packages, and the Windows
+installer:
+
+```powershell
+.\build_release.ps1
+```
+
+That script rebuilds:
+
+- `dist\winddrescue.exe`
+- `dist\winddrescue-ui.exe`
+- `release\winddrescue-portable.zip`
+- `release\winddrescue-installer.exe`
+
+## Code Signing Prep
+
+Unsigned EXEs may trigger SmartScreen warnings. Signing is prepared, but not
+performed by default.
+
+Prepared assets:
+
+- `docs\assets\winddrescue.ico`
+- `resources\windows-version-info.txt`
+- `scripts\sign_release.ps1`
+
+After building, sign the EXEs and installer with:
+
+```powershell
+.\scripts\sign_release.ps1 -PfxPath C:\path\to\certificate.pfx -PfxPassword "your-password"
+```
 
 ## Basic Use
 
@@ -211,6 +258,10 @@ damaged codec data, overwritten bytes, or a file that was already truncated.
 
 Unreadable ranges are left as zero bytes in the output. That keeps file offsets
 stable, which is useful for video playback and later repair attempts.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
